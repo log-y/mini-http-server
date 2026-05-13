@@ -4,11 +4,8 @@
 
 using namespace std;
 
-LinkedList::LinkedList()
+LinkedList::LinkedList() : head(nullptr), tail(nullptr), _lock(make_unique<mutex>()), size(0)
 {
-  this->head = nullptr;
-  this->tail = nullptr;
-  size = 0;
 }
 
 LinkedList::~LinkedList()
@@ -24,6 +21,7 @@ LinkedList::~LinkedList()
 
 void LinkedList::push_back(string val)
 {
+  lock_guard<mutex> lock(*this->_lock);
   Node *new_node = nullptr;
   try
   {
@@ -50,16 +48,19 @@ void LinkedList::push_back(string val)
 
 string LinkedList::pop_front()
 {
+  lock_guard<mutex> lock(*this->_lock);
+
   if (size == 0)
   {
     return "invalid";
   }
 
   string ans = head->val;
-  Node* old_head = head;
+  Node *old_head = head;
   head = head->next;
 
-  if (size == 1){
+  if (size == 1)
+  {
     tail = nullptr;
     head = nullptr;
   }
@@ -71,6 +72,7 @@ string LinkedList::pop_front()
 
 void LinkedList::print()
 {
+  lock_guard<mutex> lock(*this->_lock);
   Node *curr_node = head;
   while (curr_node != nullptr)
   {
