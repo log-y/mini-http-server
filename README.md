@@ -5,3 +5,5 @@ miniature http server for basic GET requests on text files, using concurrency to
 **Compile and run**
 
 g++ main.cpp linkedlist.cpp node.cpp -o server
+
+./server

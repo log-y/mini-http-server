@@ -13,7 +13,7 @@ class LinkedList{
     Node* head;
     Node* tail;
     int size;
-    unique_ptr<mutex> _lock;
+    mutex _lock;
 
   public:
     LinkedList();
