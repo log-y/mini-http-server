@@ -1,17 +1,27 @@
 // main.cpp
 
-#include "linkedlist.h"
+#include "httpserver.h"
+#include <iostream>
+
+using namespace std;
 
 int main(int argc, char* argv[]){
-  LinkedList list;
-  list.push_back("hello1");
-  list.push_back("hello2");
-  list.print();
-  list.pop_front();
-  list.print();
-  list.pop_front();
-  list.print();
-  list.push_back("hello1");
-  list.print();
 
+  int num_threads = 1;
+  if (argc == 2){
+    num_threads = stoi(argv[1]);
+  }
+
+  HttpServer server(8080, num_threads);
+
+  if (!server.start()){
+    cerr << "failed to start" << endl;
+    return 1;
+  }
+
+  cout << "server running on 8080" << endl;
+  cin.get();
+  server.stop();
+  cout << "server killed" << endl;
+  return 0;
 }
