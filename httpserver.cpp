@@ -94,7 +94,7 @@ void HttpServer::handle_request(const string &req, int client_fd)
   {
     x += i;
   }
-
+  
   send(client_fd, response.c_str(), response.size(), 0);
   close(client_fd);
 }
